@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria de Fotos | Sítio Luar do Sertão</title>
+<meta name="description" content="Fotos do Sítio Luar do Sertão, em Arcos MG: piscina, salão, churrasqueira, quartos, campo e jardim.">
+<style>
+:root {
+  --azul: #092e50;
+  --azul2: #105b89;
+  --dourado: #f5cf83;
+  --branco: #ffffff;
+  --verde: #25d366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(53,135,183,.45), transparent 45%),
+    linear-gradient(160deg, #061d36 0%, #0b4168 48%, #126c9d 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image:
+    radial-gradient(2px 2px at 20% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 15%, white 99%, transparent),
+    radial-gradient(1px 1px at 40% 60%, white 99%, transparent),
+    radial-gradient(2px 2px at 70% 75%, white 99%, transparent),
+    radial-gradient(1px 1px at 15% 85%, white 99%, transparent);
+  background-size: 220px 220px;
+  z-index: 0;
+}
+
+.conteudo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+  padding: 45px 20px 25px;
+}
+
+.capa {
+  text-align: center;
+  padding-bottom: 28px;
+}
+
+.lua {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  background: radial-gradient(circle at 35% 30%, #fffdf0, #f9df9b 55%, #d8a94c);
+  border: 4px solid rgba(255,255,255,.8);
+  box-shadow: 0 0 30px rgba(255,222,151,.35), 0 12px 35px rgba(0,0,0,.35);
+}
+
+.identificacao {
+  color: var(--dourado);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(29px, 7vw, 39px);
+  line-height: 1.12;
+  font-weight: 700;
+  text-shadow: 0 3px 15px rgba(0,0,0,.35);
+}
+
+.subtitulo {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255,255,255,.85);
+  margin-top: 14px;
+}
+
+.detalhe {
+  width: 65px;
+  height: 2px;
+  background: var(--dourado);
+  margin: 23px auto;
+  border-radius: 10px;
+}
+
+.frase {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #f8dfad;
+  line-height: 1.5;
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.botao {
+  display: flex;
+  width: 100%;
+  min-height: 62px;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 19px;
+  border-radius: 17px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.10);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.botao:active {
+  transform: scale(.98);
+}
+
+.icone {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,.13);
+}
+
+.texto-botao {
+  flex: 1;
+  text-align: left;
+}
+
+.texto-botao strong {
+  display: block;
+  font-size: 16px;
+}
+
+.texto-botao small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .75;
+  margin-top: 3px;
+}
+
+.seta {
+  color: var(--dourado);
+  font-size: 21px;
+}
+
+.botao-reserva {
+  background: linear-gradient(135deg, #f8dda5, #d9ad5c);
+  border: none;
+  color: #243b4d;
+  box-shadow: 0 9px 25px rgba(0,0,0,.23);
+}
+
+.botao-reserva .icone {
+  background: rgba(255,255,255,.35);
+}
+
+.botao-reserva .seta {
+  color: #243b4d;
+}
+
+.botao-reserva .texto-botao small {
+  opacity: .8;
+}
+
+.formulario {
+  display: none;
+  background: #fff;
+  color: #17344d;
+  padding: 23px 19px;
+  border-radius: 23px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.28);
+  margin: 2px 0 7px;
+  animation: aparecer .3s ease;
+}
+
+.formulario.aberto {
+  display: block;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-topo {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.form-icone {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.form-topo h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: var(--azul);
+}
+
+.form-topo p {
+  color: #687d8f;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.separador {
+  height: 1px;
+  background: #e7edf2;
+  margin-bottom: 20px;
+}
+
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #315c79;
+  margin-bottom: 7px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 47px;
+  padding: 12px;
+  border: 1px solid #d7e1e9;
+  border-radius: 11px;
+  font-size: 16px;
+  color: #193a52;
+  background: #f8fafc;
+  outline: none;
+  transition: border .2s, box-shadow .2s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: #2584b8;
+  box-shadow: 0 0 0 3px rgba(37,132,184,.12);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+/* =====================================================
+   CALENDÁRIO PERSONALIZADO
+   ===================================================== */
+
+.campo-data {
+  position: relative;
+}
+
+.campo-data .entrada-data {
+  cursor: pointer;
+  text-align: left;
+  background: #f8fafc;
+  color: #193a52;
+  position: relative;
+}
+
+.entrada-data::after {
+  content: "📅";
+  position: absolute;
+  right: 12px;
+}
+
+.calendario {
+  display: none;
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #dce6ed;
+  border-radius: 15px;
+  padding: 14px 12px;
+  margin-top: 9px;
+  box-shadow: 0 8px 25px rgba(15,45,70,.13);
+  z-index: 10;
+}
+
+.calendario.aberto {
+  display: block;
+  animation: aparecer .2s ease;
+}
+
+.calendario-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.mes-ano {
+  color: #173d5a;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: capitalize;
+  text-align: center;
+  flex: 1;
+}
+
+.navegar-mes {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #edf4f8;
+  color: #174d70;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.navegar-mes:active {
+  background: #dceaf2;
+}
+
+.dias-semana,
+.dias-calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.dias-semana {
+  margin-bottom: 7px;
+}
+
+.dias-semana span {
+  color: #718497;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 0;
+}
+
+.dia-calendario {
+  min-width: 0;
+  height: 39px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #25475f;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dia-calendario:not(:disabled):active {
+  background: #e5eff5;
+}
+
+.dia-calendario.hoje {
+  border: 1px solid #d9ad5c;
+  font-weight: 800;
+}
+
+.dia-calendario.selecionado {
+  background: #105b89;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.dia-calendario:disabled {
+  color: #c6cfd5;
+  cursor: not-allowed;
+}
+
+.dia-vazio {
+  height: 39px;
+}
+
+.calendario-rodape {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #e7edf2;
+}
+
+.calendario-rodape button {
+  min-height: 43px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cancelar-data {
+  border: 1px solid #d5e0e8;
+  color: #48677d;
+  background: #ffffff;
+}
+
+.confirmar-data {
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #105b89, #092e50);
+}
+
+.confirmar-data:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.dica {
+  color: #718497;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: -3px 0 16px;
+}
+
+.enviar {
+  width: 100%;
+  border: none;
+  border-radius: 13px;
+  min-height: 55px;
+  background: linear-gradient(135deg, #24d366, #16a653);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 17px rgba(37,211,102,.22);
+}
+
+.enviar:active {
+  transform: scale(.98);
+}
+
+.fechar {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #48728d;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 15px 5px 2px;
+  cursor: pointer;
+}
+
+.aviso {
+  text-align: center;
+  font-size: 11px;
+  color: #7890a2;
+  margin-top: 12px;
+}
+
+.redes {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.redes a {
+  color: #f8dfad;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rodape {
+  text-align: center;
+  padding: 30px 10px 15px;
+  color: rgba(255,255,255,.58);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.rodape span {
+  display: block;
+  color: var(--dourado);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+@media(max-width:360px) {
+  .dupla {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .conteudo {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+.galeria{margin:26px 0 8px}
+.galeria h2{text-align:center;margin:0 0 14px}
+.galeria-grade{display:grid;grid-template-columns:1fr;gap:12px}
+.galeria-grade img{width:100%;border-radius:16px;display:block;cursor:pointer}
+@media(min-width:560px){.galeria-grade{grid-template-columns:1fr 1fr}}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center}
+.lightbox.aberto{display:flex}
+.lightbox img{max-width:96vw;max-height:92vh;border-radius:10px}
+
+.galeria-grade{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+.galeria-grade img{width:100%;border-radius:17px;display:block;cursor:pointer;border:1px solid rgba(255,255,255,.2)}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center}
+.lightbox.aberto{display:flex}
+.lightbox img{max-width:96vw;max-height:92vh;border-radius:10px}
+</style>
+</head>
+<body>
+<main class="conteudo">
+  <header class="capa">
+    <div class="lua">🌙</div>
+    <div class="identificacao">Um lugar especial</div>
+    <h1>Galeria de Fotos</h1>
+    <p class="subtitulo">Conheça o Sítio Luar do Sertão em fotos</p>
+    <div class="detalhe"></div>
+    <p class="frase">Um espaço para criar boas lembranças.</p>
+  </header>
+  <section class="acoes">
+    <a class="botao" href="index.html">
+      <span class="icone">←</span>
+      <span class="texto-botao"><strong>Voltar</strong><small>Página inicial do sítio</small></span>
+      <span class="seta">›</span>
+    </a>
+  </section>
+  <div class="galeria-grade">
+<img src="https://drive.google.com/thumbnail?id=18gia08kpTeF28lBGOX62_69YVOGRZoHE&sz=w1200" alt="Piscina do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1J1xWwJMjeegdaTTa62vmdfYyXfHD51pu&sz=w1200" alt="Varanda e campo do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1CpZs9QTDSp0XFeBmr3kcHEdW1wax_BLJ&sz=w1200" alt="Sinuca e fachada do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1fhRc2tkw7MSiLEI39ey2VuhZ57pr3lff&sz=w1200" alt="Balanço e jardim do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1odTsQAE7qhHqJMfY78-h65ODiUUWhJPy&sz=w1200" alt="Piscina do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1JW0KNrdRLwYrMWd6SCQ2-CsixODKvjHj&sz=w1200" alt="Piscina do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=19qsX1N30GVObfaCjpvXfhw2px9_SM3rg&sz=w1200" alt="Salão de festas do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1xQgQARh4Q87F7WnA0XAePPEDB2SWe_bx&sz=w1200" alt="Piscina e jardim do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1u65BgrApTIw_Z_2z1rb6iJ3BSS9IV8nv&sz=w1200" alt="Cozinha do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1uVZkVwghv08S9mHj7PQuTsNJNyrvQXz4&sz=w1200" alt="Campo e rede de vôlei do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1uVbDSkLZ0ynEKHVkz3Yjq4ViWM3-YB-j&sz=w1200" alt="Churrasqueira do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1pT0CYP_SsFzo2-EAELDwnFJj5bAnrpKE&sz=w1200" alt="Salão com mesa do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1dDWVLAiECDpNaDChuguVOAZxzZEh5qBD&sz=w1200" alt="Balanço no gramado do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1UN1jpdVD6n_iQkEcQ-JftISmIaL7KdBG&sz=w1200" alt="Piscina e pergolado do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1i0a-eIegnypMaoLiVlWudW89sEIZV4w4&sz=w1200" alt="Jardim do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1PoOayehI2posLxlbXnE1_NQNBt9kgBWT&sz=w1200" alt="Quarto do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1z_gXnGvpHo-XUwpEQTNECuEym2Sr792u&sz=w1200" alt="Quarto do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+  </div>
+  <section class="acoes">
+    <a class="botao botao-reserva" href="index.html">
+      <span class="icone">📅</span>
+      <span class="texto-botao"><strong>Reserve sua hospedagem</strong><small>Volte e faça sua solicitação</small></span>
+      <span class="seta">›</span>
+    </a>
+  </section>
+  <footer class="rodape">
+    <span>🌙 Sítio Luar do Sertão</span>
+    Um espaço para criar boas lembranças.
+  </footer>
+</main>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('aberto')">
+<img id="lightboxImg" alt="Foto do Sítio Luar do Sertão">
+</div>
+<script>
+function abrirFoto(src){
+  document.getElementById('lightboxImg').src=src.replace('sz=w1200','sz=w2000');
+  document.getElementById('lightbox').classList.add('aberto');
+}
+</script>
+</body>
+</html>
