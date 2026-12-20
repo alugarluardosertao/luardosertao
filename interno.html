@@ -158,7 +158,7 @@ function renderCalendario(){
     var d=new Date(inicio.getFullYear(),inicio.getMonth(),inicio.getDate()+i);
     var diaIso=iso(d);
     var cel=document.createElement('div');cel.className='dia'+(d.getMonth()!==mesCal?' outro':'');cel.textContent=d.getDate();
-    reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO<=diaIso&&diaIso<r.saidaISO;}).forEach(function(r){
+    reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO<=diaIso&&diaIso<=r.saidaISO;}).forEach(function(r){
       var s=document.createElement('div');s.className='res';s.textContent=r.nome;cel.appendChild(s);
     });
     grade.appendChild(cel);
