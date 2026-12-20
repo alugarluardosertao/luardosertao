@@ -550,6 +550,15 @@ h1 {
     padding-right: 15px;
   }
 }
+
+.galeria{margin:26px 0 8px}
+.galeria h2{text-align:center;margin:0 0 14px}
+.galeria-grade{display:grid;grid-template-columns:1fr;gap:12px}
+.galeria-grade img{width:100%;border-radius:16px;display:block;cursor:pointer}
+@media(min-width:560px){.galeria-grade{grid-template-columns:1fr 1fr}}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center}
+.lightbox.aberto{display:flex}
+.lightbox img{max-width:96vw;max-height:92vh;border-radius:10px}
 </style>
 </head>
 
@@ -743,6 +752,20 @@ h1 {
     </a>
 
   </section>
+
+
+  <section class="galeria">
+    <h2>📸 Conheça o sítio</h2>
+    <div class="galeria-grade">
+      <img src="https://drive.google.com/thumbnail?id=18gia08kpTeF28lBGOX62_69YVOGRZoHE&sz=w1200" alt="Piscina do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+      <img src="https://drive.google.com/thumbnail?id=1J1xWwJMjeegdaTTa62vmdfYyXfHD51pu&sz=w1200" alt="Varanda e campo do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+      <img src="https://drive.google.com/thumbnail?id=1CpZs9QTDSp0XFeBmr3kcHEdW1wax_BLJ&sz=w1200" alt="Sinuca e fachada do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('aberto')">
+    <img id="lightboxImg" alt="Foto do Sítio Luar do Sertão">
+  </div>
 
   <div class="redes">
     <a href="https://www.instagram.com/alugarluardosertao"
@@ -1187,5 +1210,12 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+
+<script>
+function abrirFoto(src){
+  document.getElementById('lightboxImg').src=src.replace('sz=w1200','sz=w2000');
+  document.getElementById('lightbox').classList.add('aberto');
+}
+</script>
 </body>
 </html>
