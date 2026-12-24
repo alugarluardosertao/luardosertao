@@ -550,6 +550,8 @@ h1 {
 .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center}
 .lightbox.aberto{display:flex}
 .lightbox img{max-width:96vw;max-height:92vh;border-radius:10px}
+.fecharFoto{position:fixed;top:14px;right:14px;width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:#061d36;font-size:30px;font-weight:bold;cursor:pointer;z-index:100;line-height:1}
+.dicaFechar{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:15px;z-index:100;text-shadow:0 1px 4px #000}
 
 .galeria-grade{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
 .galeria-grade img{width:100%;border-radius:17px;display:block;cursor:pointer;border:1px solid rgba(255,255,255,.2)}
@@ -582,17 +584,67 @@ h1 {
 <img src="https://drive.google.com/thumbnail?id=1fhRc2tkw7MSiLEI39ey2VuhZ57pr3lff&sz=w1200" alt="Balanço e jardim do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1odTsQAE7qhHqJMfY78-h65ODiUUWhJPy&sz=w1200" alt="Piscina do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1JW0KNrdRLwYrMWd6SCQ2-CsixODKvjHj&sz=w1200" alt="Piscina do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
-<img src="https://drive.google.com/thumbnail?id=19qsX1N30GVObfaCjpvXfhw2px9_SM3rg&sz=w1200" alt="Salão de festas do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=19qsX1N30GVObfaCjpvXfhw2px9_SM3rg&sz=w1200" alt="Área coberta do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1xQgQARh4Q87F7WnA0XAePPEDB2SWe_bx&sz=w1200" alt="Piscina e jardim do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1u65BgrApTIw_Z_2z1rb6iJ3BSS9IV8nv&sz=w1200" alt="Cozinha do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1uVZkVwghv08S9mHj7PQuTsNJNyrvQXz4&sz=w1200" alt="Campo e rede de vôlei do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1uVbDSkLZ0ynEKHVkz3Yjq4ViWM3-YB-j&sz=w1200" alt="Churrasqueira do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
-<img src="https://drive.google.com/thumbnail?id=1pT0CYP_SsFzo2-EAELDwnFJj5bAnrpKE&sz=w1200" alt="Salão com mesa do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1pT0CYP_SsFzo2-EAELDwnFJj5bAnrpKE&sz=w1200" alt="Área coberta com mesa do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1dDWVLAiECDpNaDChuguVOAZxzZEh5qBD&sz=w1200" alt="Balanço no gramado do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1UN1jpdVD6n_iQkEcQ-JftISmIaL7KdBG&sz=w1200" alt="Piscina e pergolado do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1i0a-eIegnypMaoLiVlWudW89sEIZV4w4&sz=w1200" alt="Jardim do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1PoOayehI2posLxlbXnE1_NQNBt9kgBWT&sz=w1200" alt="Quarto do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
 <img src="https://drive.google.com/thumbnail?id=1z_gXnGvpHo-XUwpEQTNECuEym2Sr792u&sz=w1200" alt="Quarto do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1CWKWa7jJCe9fGhciQW8HnikKdiyE8aff&sz=w1200" alt="Pergolado cimentado do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1yurt21CyXMji9BdCh4xf6Tq_XTYvI9S1&sz=w1200" alt="Quintal cimentado do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1fGwiXc9knTC3TlxX96eKJiohtSgb6h5x&sz=w1200" alt="Varanda rede do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1hF7lFAcJuCS47HtnacHw00Vj1DzKmulr&sz=w1200" alt="Área coberta lavadora do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1gZxdb3eizT_DSlZ7sSszQ0H_LyAk3Fuo&sz=w1200" alt="Banheiro vaso do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1ZCFXnA32O8a0nbUzxELRNDYqu7hLSvfQ&sz=w1200" alt="Parede roteador do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1rTqQHwfvzVzmT4ozxQuUCP5Q2P_hypNE&sz=w1200" alt="Geladeira aberta do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1WY101vYzeD46wqv_gGqZ19vuGSZZTHMV&sz=w1200" alt="Sala sofas do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1gPGb8c7mboTnhtcJRtlzIeZ_175ZRCZA&sz=w1200" alt="Área coberta mesa bancos do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=183KDgHmdaQV8V3tdoyBG_9a8GdNWEKxa&sz=w1200" alt="Piscina noite luz verde 02 do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1a15nN5XqdE4WLwVUg145ZLOOs0xc9rOQ&sz=w1200" alt="Banheiro pia do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1uuMr_HuuMkI2OK-NS-EQfpWMCZqF-9pl&sz=w1200" alt="Área gourmet forno do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1MqUjMENX8Uz1U8WlVEfrUfXO19eycFNr&sz=w1200" alt="Campo pergolado grama do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=17SvFhbL2nP1FljYdsOPzwLOCHk6QZC-v&sz=w1200" alt="Sala sofa tv do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=11vrXKEkQq1xD8pvfsZfAFdgTJ5cbyQan&sz=w1200" alt="Sinuca azul do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1hWpQ7msoHYMynrIuD57YnMZ5cb23xD2m&sz=w1200" alt="Corredor lateral entardecer do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1t5mB69BkizIvaeduCBTdv3FPS6CTXjr6&sz=w1200" alt="Piscina noite cascata anuncio do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1PYUFtHTggEBj95juShi6kmt6U69cSQk4&sz=w1200" alt="Piscina cascata sem logo 02 do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1vEgP2va4TGBJ-8BqjRzpOQqgbrjbfE7R&sz=w1200" alt="Piscina cascata sem logo 01 do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1Vel9rbjWNEKuBbuGSJEXM_3_1e4XKFVr&sz=w1200" alt="Piscina entardecer do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1Fkna7B6qcA0N_g-IF-ODb6ebBtD4dASa&sz=w1200" alt="Piscina noite luz verde do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1tlKNsDj8yschS1PMFC4COCr5UI8-lYnE&sz=w1200" alt="Piscina noite post antigo do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1TyjITS_pMrpndKY5WIfZzow30RR_NHni&sz=w1200" alt="Cozinha post antigo do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1-anlqg6SghrseyGt1ZwIWXrjjlQwqxo2&sz=w1200" alt="Quarto roupa xadrez do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1E2EkNSiKisXN2PV4UNECQJF7C0rAoy17&sz=w1200" alt="Jardim cerca do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1TN8AmUg1NlnGz3qUYwNEepGeb1zcsIMJ&sz=w1200" alt="Quintal playground do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1JMYqufwHhVag-ujAEXugQ61HaT80trL8&sz=w1200" alt="Corredor área coberta bancos do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1ScXcKu_oFgJ3Q6fpU_uShQgmpMmBEsBj&sz=w1200" alt="Jardim arvores post antigo do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1sXipoS41MQkdfLPP3TGeaqiFGSWdtcTF&sz=w1200" alt="Quintal portao do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1CYc5ivy8caPmiqtRqhb_5ThxzyHsJJ9m&sz=w1200" alt="Área coberta sinuca do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=11V4SVXvhgQY20K8RJYlA1euurOL19-N0&sz=w1200" alt="Fachada arvore do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1Uzr4VXlIghHYwNV8tmII4F_W9XIrI5tU&sz=w1200" alt="Piscina lateral do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1R9EI6eCUXXeHgj1XyGmcJ0QKx9w4Nm7D&sz=w1200" alt="Quarto colchao chao do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1naacAe2vWU8mp95CF64lhQwoEM_Ys2yC&sz=w1200" alt="Pergolado jardim do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1QoX_DxZ-W-VPpcXjazKeE3K9C5I8zS-5&sz=w1200" alt="Banheiro do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1jHfTnHbU9Nr-yBXNpfjxtERUyOLKnIzD&sz=w1200" alt="Área gourmet churrasqueira do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1kJ6P-Fj3nGxLKw-seNmaruq72JQ9Idod&sz=w1200" alt="Quarto cama solteiro do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1_37qusqWWlRgp-EFv2vfYTz5LtvLSWFb&sz=w1200" alt="Quarto duas camas do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1ADMVXofq5p0VckmhnH3Sdb7PxWkvdR-K&sz=w1200" alt="Piscina pergolado post antigo do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1zKOCoeb14qqFtTLmjjCZQ6_MHFFSCFg6&sz=w1200" alt="Mesa totó do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1ZQsfymy5LieBu7nojFhnLB9QPEw1yXT2&sz=w1200" alt="Área coberta post antigo do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1wdBHv_-ZzGlw5cATxQprYh0thAWJoAjz&sz=w1200" alt="Piscina varanda ceu azul do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1kvlxOrJfGRN5XRDgK50aqOn2l8vvjyNF&sz=w1200" alt="Piscina fim de tarde do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1mfVu-GeCKyltzEJQ3rX4Kn11A8XCe7yy&sz=w1200" alt="Piscina de cima 01 do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1x-o68pC0eLyMPrgXJXzo3pnRlUM5YLQE&sz=w1200" alt="Piscina de cima 02 do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1bjXeSIgCLDfHJn3CGDE-1WPjSSBvenSS&sz=w1200" alt="Piscina logo antiga 01 do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=191qIdVC422pUxQZJ6vYxiiHhsDIT9QeM&sz=w1200" alt="Piscina logo principal do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=11Ao7DCIWuf3IZWjwLXX-f6dqXh79pIGx&sz=w1200" alt="Quarto camas antiga do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1P5JxK507Mwpu-ctFAJxGqGuszPDVOO3j&sz=w1200" alt="Piscina logo cortada do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
+<img src="https://drive.google.com/thumbnail?id=1HhyYOWqio27FfyMBTotC66tRmJ2tySVu&sz=w1200" alt="Piscina logo amarelo do Sítio Luar do Sertão" loading="lazy" onclick="abrirFoto(this.src)">
   </div>
   <section class="acoes">
     <a class="botao botao-reserva" href="index.html">
@@ -607,7 +659,9 @@ h1 {
   </footer>
 </main>
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('aberto')">
-<img id="lightboxImg" alt="Foto do Sítio Luar do Sertão">
+<button class="fecharFoto" aria-label="Fechar foto" onclick="document.getElementById('lightbox').classList.remove('aberto')">×</button>
+<img id="lightboxImg" alt="Foto do Sítio Luar do Sertão" onclick="document.getElementById('lightbox').classList.remove('aberto')">
+<div class="dicaFechar">Toque na foto ou no × para fechar</div>
 </div>
 <script>
 function abrirFoto(src){
