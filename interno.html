@@ -38,6 +38,7 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 <button class="grande" onclick="novaReserva()">📝 Registro de hóspedes</button>
 <button class="grande" onclick="mostrar('calendario')">📅 Calendário</button>
 <button class="grande" onclick="mostrar('consulta')">🗂️ Consulta de registros</button>
+<button class="grande" onclick="mostrar('arquivo')">🗄️ Arquivo de registros</button>
 </section>
 
 <section id="cadastro" class="tela">
@@ -75,6 +76,12 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 <div id="lista">Carregando…</div>
 </section>
 
+<section id="arquivo" class="tela">
+<button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
+<h2>Arquivo de registros</h2>
+<div id="listaArquivo">Carregando…</div>
+</section>
+
 <section id="calendario" class="tela">
 <button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
 <div class="navcal"><button onclick="mudarMes(-1)">‹</button><h2 id="tituloMes"></h2><button onclick="mudarMes(1)">›</button></div>
@@ -86,7 +93,7 @@ var API='https://script.google.com/macros/s/AKfycbzEWk3CyUn9Th52ZxlNlr0C3lwBDhSL
 var CHAVE='luar-interno-7f3a9c';
 var reservas=[];var hoje=new Date();var anoCal=hoje.getFullYear();var mesCal=hoje.getMonth();
 function v(id){return document.getElementById(id).value;}
-function mostrar(id){['inicio','cadastro','consulta','calendario'].forEach(function(t){document.getElementById(t).classList.toggle('ativa',t===id);});if(id==='consulta'||id==='calendario')carregar();window.scrollTo(0,0);}
+function mostrar(id){['inicio','cadastro','consulta','arquivo','calendario'].forEach(function(t){document.getElementById(t).classList.toggle('ativa',t===id);});if(id==='consulta'||id==='arquivo'||id==='calendario')carregar();window.scrollTo(0,0);}
 function moeda(n){return (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
 function chamar(acao,params){
   var q=new URLSearchParams(Object.assign({acao:acao,k:CHAVE},params||{}));
@@ -113,21 +120,31 @@ function carregar(){
   chamar('listar').then(function(itens){reservas=itens||[];renderConsulta();renderCalendario();})
   .catch(function(e){document.getElementById('lista').textContent='Erro ao carregar: '+e.message;});
 }
+function hojeIso(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function cardReserva(r){
+  var div=document.createElement('div');div.className='card';
+  var saldo=(Number(r.valorTotal)||0)-(Number(r.valorPago)||0);
+  div.textContent=r.nome+' — '+r.acomodacao+' — '+r.entrada+' a '+r.saida+' — '+r.hospedes+' hóspede(s) — Total '+moeda(r.valorTotal)+' — Pago '+moeda(r.valorPago)+' — Saldo '+moeda(saldo)+' — '+r.status+' — '+(r.origem||'')+' — '+(r.telefone||'');
+  var b=document.createElement('button');b.textContent='Editar';b.onclick=function(){editar(r);};div.appendChild(b);
+  var x=document.createElement('button');x.className='excluir';x.textContent='🗑️ Excluir';
+  x.onclick=function(){if(confirm('Excluir a reserva de '+r.nome+'? Essa ação não tem volta.')){
+    chamar('excluir',{id:r.id}).then(function(res){if(res.ok)carregar();else alert('Erro: '+res.erro);})
+    .catch(function(e){alert('Erro: '+e.message);});
+  }};
+  div.appendChild(x);return div;
+}
 function renderConsulta(){
+  var hojeStr=hojeIso();
+  var atuais=reservas.filter(function(r){return !r.saidaISO||r.saidaISO>=hojeStr;})
+    .sort(function(a,b){return (a.entradaISO||'').localeCompare(b.entradaISO||'');});
+  var passadas=reservas.filter(function(r){return r.saidaISO&&r.saidaISO<hojeStr;})
+    .sort(function(a,b){return (b.saidaISO||'').localeCompare(a.saidaISO||'');});
   var lista=document.getElementById('lista');lista.innerHTML='';
-  if(!reservas.length){lista.textContent='Nenhuma reserva.';return;}
-  reservas.forEach(function(r){
-    var div=document.createElement('div');div.className='card';
-    var saldo=(Number(r.valorTotal)||0)-(Number(r.valorPago)||0);
-    div.textContent=r.nome+' — '+r.acomodacao+' — '+r.entrada+' a '+r.saida+' — '+r.hospedes+' hóspede(s) — Total '+moeda(r.valorTotal)+' — Pago '+moeda(r.valorPago)+' — Saldo '+moeda(saldo)+' — '+r.status+' — '+(r.origem||'')+' — '+(r.telefone||'');
-    var b=document.createElement('button');b.textContent='Editar';b.onclick=function(){editar(r);};div.appendChild(b);
-    var x=document.createElement('button');x.className='excluir';x.textContent='🗑️ Excluir';
-    x.onclick=function(){if(confirm('Excluir a reserva de '+r.nome+'? Essa ação não tem volta.')){
-      chamar('excluir',{id:r.id}).then(function(res){if(res.ok)carregar();else alert('Erro: '+res.erro);})
-      .catch(function(e){alert('Erro: '+e.message);});
-    }};
-    div.appendChild(x);lista.appendChild(div);
-  });
+  if(!atuais.length){lista.textContent='Nenhuma reserva atual ou futura.';}
+  atuais.forEach(function(r){lista.appendChild(cardReserva(r));});
+  var arq=document.getElementById('listaArquivo');arq.innerHTML='';
+  if(!passadas.length){arq.textContent='Nenhuma reserva arquivada.';}
+  passadas.forEach(function(r){arq.appendChild(cardReserva(r));});
 }
 function garantirOpcao(id,valor){
   var s=document.getElementById(id);
