@@ -29,6 +29,16 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 .dia.outro{opacity:.35}
 .res{background:#d9c2f5;border-radius:5px;padding:2px 4px;margin-top:3px;font-size:11px;overflow:hidden}
 #msg{font-weight:bold;text-align:center}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:12px 0}
+th{background:#5b2a86;color:#fff;padding:10px;text-align:left}
+td{padding:10px;border-bottom:1px solid #e5d9f5}
+td:last-child{text-align:right;font-weight:bold}
+tr:nth-child(even) td{background:#f3eafd}
+.bloco{background:#d9c6f2;text-align:center;font-weight:bold;color:#3b2358;padding:10px;border-radius:10px;margin:16px 0 4px}
+.barra{margin:10px 0}.barra .rot{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+.barra .trilho{background:#e5d9f5;border-radius:8px;height:22px;overflow:hidden}
+.barra .fill{background:#7b3fb3;height:100%;border-radius:8px;min-width:2px}
+.barra .fill.verde{background:#2e9e6b}.barra .fill.laranja{background:#e08a2e}
 </style>
 </head>
 <body>
@@ -39,6 +49,8 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 <button class="grande" onclick="mostrar('calendario')">📅 Calendário</button>
 <button class="grande" onclick="mostrar('consulta')">🗂️ Consulta de registros</button>
 <button class="grande" onclick="mostrar('arquivo')">🗄️ Arquivo de registros</button>
+<button class="grande" onclick="mostrar('resumo')">📊 Resumo</button>
+<button class="grande" onclick="mostrar('dashboard')">📈 Dashboard</button>
 </section>
 
 <section id="cadastro" class="tela">
@@ -82,6 +94,23 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 <div id="listaArquivo">Carregando…</div>
 </section>
 
+<section id="resumo" class="tela">
+<button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
+<h2>Resumo</h2>
+<div class="dupla">
+<div><label>Mês</label><select id="resMes" onchange="renderResumo()"></select></div>
+<div><label>Ano</label><select id="resAno" onchange="renderResumo()"></select></div>
+</div>
+<div id="resumoConteudo">Carregando…</div>
+</section>
+
+<section id="dashboard" class="tela">
+<button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
+<h2>Dashboard</h2>
+<label>Ano</label><select id="dashAno" onchange="renderDashboard()"></select>
+<div id="dashConteudo">Carregando…</div>
+</section>
+
 <section id="calendario" class="tela">
 <button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
 <div class="navcal"><button onclick="mudarMes(-1)">‹</button><h2 id="tituloMes"></h2><button onclick="mudarMes(1)">›</button></div>
@@ -93,7 +122,7 @@ var API='https://script.google.com/macros/s/AKfycbzEWk3CyUn9Th52ZxlNlr0C3lwBDhSL
 var CHAVE='luar-interno-7f3a9c';
 var reservas=[];var hoje=new Date();var anoCal=hoje.getFullYear();var mesCal=hoje.getMonth();
 function v(id){return document.getElementById(id).value;}
-function mostrar(id){['inicio','cadastro','consulta','arquivo','calendario'].forEach(function(t){document.getElementById(t).classList.toggle('ativa',t===id);});if(id==='consulta'||id==='arquivo'||id==='calendario')carregar();window.scrollTo(0,0);}
+function mostrar(id){['inicio','cadastro','consulta','arquivo','calendario','resumo','dashboard'].forEach(function(t){document.getElementById(t).classList.toggle('ativa',t===id);});if(id!=='inicio'&&id!=='cadastro')carregar();window.scrollTo(0,0);}
 function moeda(n){return (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
 function chamar(acao,params){
   var q=new URLSearchParams(Object.assign({acao:acao,k:CHAVE},params||{}));
@@ -117,7 +146,7 @@ function salvar(){
   }).catch(function(e){document.getElementById('msg').textContent='Erro: '+e.message;});
 }
 function carregar(){
-  chamar('listar').then(function(itens){reservas=itens||[];renderConsulta();renderCalendario();})
+  chamar('listar').then(function(itens){reservas=itens||[];renderConsulta();renderCalendario();renderResumo();renderDashboard();})
   .catch(function(e){document.getElementById('lista').textContent='Erro ao carregar: '+e.message;});
 }
 function hojeIso(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -180,6 +209,83 @@ function renderCalendario(){
     });
     grade.appendChild(cel);
   }
+}
+
+function num(n){return Number(n)||0;}
+function saldoR(r){return num(r.valorTotal)-num(r.valorPago);}
+function diasR(r){if(!r.entradaISO||!r.saidaISO)return 0;return Math.round((new Date(r.saidaISO)-new Date(r.entradaISO))/86400000)+1;}
+function soma(lista,f){return lista.reduce(function(a,r){return a+f(r);},0);}
+function linha(rot,val){return '<tr><td>'+rot+'</td><td>'+val+'</td></tr>';}
+function tabela(linhas){return '<table>'+linhas+'</table>';}
+function preencherSeletores(){
+  var meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var sm=document.getElementById('resMes');
+  if(!sm.options.length){meses.forEach(function(m,i){var o=document.createElement('option');o.value=i+1;o.textContent=m;sm.appendChild(o);});sm.value=hoje.getMonth()+1;}
+  ['resAno','dashAno'].forEach(function(id){var s=document.getElementById(id);if(!s.options.length){for(var a=2026;a<=2035;a++){var o=document.createElement('option');o.value=a;o.textContent=a;s.appendChild(o);}s.value=hoje.getFullYear();}});
+}
+function renderResumo(){
+  preencherSeletores();
+  var mes=Number(v('resMes')),ano=Number(v('resAno')),hojeStr=hojeIso();
+  var em30=iso(new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+30));
+  var ativas=reservas.filter(function(r){return r.status!=='Cancelada';});
+  var doMes=ativas.filter(function(r){return r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano&&Number(r.entradaISO.slice(5,7))===mes;});
+  var confMes=doMes.filter(function(r){return r.status==='Confirmada'||r.status==='Em andamento';});
+  var preMes=doMes.filter(function(r){return r.status==='Pré-reserva';});
+  var dias=soma(doMes,diasR),valor=soma(doMes,function(r){return num(r.valorTotal);});
+  var diasNoMes=new Date(ano,mes,0).getDate();
+  var futuras=ativas.filter(function(r){return (r.status==='Confirmada'||r.status==='Em andamento')&&r.entradaISO>=hojeStr;});
+  var pres=reservas.filter(function(r){return r.status==='Pré-reserva';});
+  var prox=ativas.filter(function(r){return r.entradaISO>=hojeStr;}).sort(function(a,b){return a.entradaISO.localeCompare(b.entradaISO);})[0];
+  var html='<div class="bloco">Do mês selecionado</div>'+tabela(
+    linha('Total de reservas',doMes.length)+linha('Confirmadas / em andamento',confMes.length)+
+    linha('Pré-reservas',preMes.length)+linha('Total de hóspedes',soma(doMes,function(r){return num(r.adultos)+num(r.criancas);}))+
+    linha('Dias ocupados vendidos',dias)+linha('Ocupação do mês',diasNoMes?Math.round(dias/diasNoMes*1000)/10+'%':'—')+
+    linha('Valor total',moeda(valor))+linha('Recebido',moeda(soma(doMes,function(r){return num(r.valorPago);})))+
+    linha('Pendente a receber',moeda(soma(doMes,saldoR)))+linha('Ticket médio',moeda(doMes.length?valor/doMes.length:0))+
+    linha('Diária média',moeda(dias?valor/dias:0))+
+    linha('Maior reserva',moeda(doMes.length?Math.max.apply(null,doMes.map(function(r){return num(r.valorTotal);})):0)));
+  html+='<div class="bloco">Geral acumulado</div>'+tabela(
+    linha('Total de reservas',ativas.length)+linha('Faturamento total',moeda(soma(ativas,function(r){return num(r.valorTotal);}))) +
+    linha('Total já recebido',moeda(soma(ativas,function(r){return num(r.valorPago);}))) +
+    linha('Total a receber',moeda(soma(ativas,saldoR)))+linha('Pré-reservas aguardando',pres.length));
+  html+='<div class="bloco">Próximos 30 dias e futuro</div>'+tabela(
+    linha('Entradas nos próximos 30 dias',ativas.filter(function(r){return r.entradaISO>=hojeStr&&r.entradaISO<=em30;}).length)+
+    linha('Confirmadas futuras',futuras.length)+linha('Saldo a receber das confirmadas futuras',moeda(soma(futuras,saldoR)))+
+    linha('Valor potencial das pré-reservas',moeda(soma(pres,function(r){return num(r.valorTotal);}))) +
+    linha('Próxima entrada',prox?prox.entradaISO.split('-').reverse().join('/')+' — '+prox.nome:'—')+
+    linha('Vindas da página do sítio',reservas.filter(function(r){return r.origem==='Página do sítio';}).length)+
+    linha('Vindas do Bruno do Sítio (Dalva)',reservas.filter(function(r){return r.origem==='Bruno do Sítio (Dalva)';}).length));
+  document.getElementById('resumoConteudo').innerHTML=html;
+}
+function barra(rot,val,max,classe,fmt){
+  var pct=max?Math.max(2,Math.round(val/max*100)):0;
+  return '<div class="barra"><div class="rot"><span>'+rot+'</span><b>'+fmt+'</b></div><div class="trilho"><div class="fill '+(classe||'')+'" style="width:'+pct+'%"></div></div></div>';
+}
+function renderDashboard(){
+  preencherSeletores();
+  var ano=Number(v('dashAno'));
+  var meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var dados=meses.map(function(m,i){
+    var lista=reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano&&Number(r.entradaISO.slice(5,7))===i+1;});
+    return {mes:m,fat:soma(lista,function(r){return num(r.valorTotal);}),rec:soma(lista,function(r){return num(r.valorPago);}),pen:soma(lista,saldoR)};
+  });
+  var max=Math.max.apply(null,dados.map(function(d){return d.fat;}).concat([1]));
+  var html='<div class="bloco">Faturamento por mês — '+ano+'</div>';
+  dados.forEach(function(d){html+=barra(d.mes,d.fat,max,'',moeda(d.fat));});
+  html+='<div class="bloco">Recebido × pendente por mês</div>';
+  dados.forEach(function(d){
+    html+=barra(d.mes+' recebido',d.rec,max,'verde',moeda(d.rec));
+    html+=barra(d.mes+' pendente',d.pen,max,'laranja',moeda(d.pen));
+  });
+  var status=['Confirmada','Pré-reserva','Em andamento','Pendente de pagamento','Cancelada'];
+  var contS=status.map(function(s){return reservas.filter(function(r){return r.status===s;}).length;});
+  html+='<div class="bloco">Reservas por status</div>';
+  status.forEach(function(s,i){html+=barra(s,contS[i],Math.max.apply(null,contS.concat([1])),'',contS[i]);});
+  var origens=['Página do sítio','Bruno do Sítio (Dalva)','Direto','WhatsApp','Instagram','Indicação','Outro'];
+  var contO=origens.map(function(o){return reservas.filter(function(r){return r.origem===o;}).length;});
+  html+='<div class="bloco">Reservas por origem</div>';
+  origens.forEach(function(o,i){if(contO[i])html+=barra(o,contO[i],Math.max.apply(null,contO.concat([1])),'',contO[i]);});
+  document.getElementById('dashConteudo').innerHTML=html;
 }
 carregar();
 </script>
