@@ -113,6 +113,10 @@ tr:nth-child(even) td{background:#f3eafd}
 <button class="voltar" onclick="mostrar('inicio')">← Voltar ao início</button>
 <h2>Dashboard</h2>
 <label>Ano</label><select id="dashAno" onchange="renderDashboard()"></select>
+<div class="dupla" style="margin-top:14px">
+<button class="voltar" id="btnExcel" onclick="dashModo='excel';renderDashboard()">📊 Gráficos Excel</button>
+<button class="voltar" id="btnBarras" onclick="dashModo='barras';renderDashboard()">📶 Barras simples</button>
+</div>
 <div id="dashConteudo">Carregando…</div>
 </section>
 
@@ -343,8 +347,12 @@ function distintos(campo,padrao,lista){
 function contar(lista,campo,padrao,valor){
   return lista.filter(function(r){return (((r[campo]||'')+'').trim()||padrao)===valor;}).length;
 }
+var dashModo='excel';
 function renderDashboard(){
   preencherSeletores();
+  document.getElementById('btnExcel').style.background=dashModo==='excel'?'#d9c6f2':'#fff';
+  document.getElementById('btnBarras').style.background=dashModo==='barras'?'#d9c6f2':'#fff';
+  if(dashModo==='barras'){renderDashboardBarras();return;}
   var ano=Number(v('dashAno'));
   var meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   var doAno=reservas.filter(function(r){return r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano;});
@@ -372,6 +380,44 @@ function renderDashboard(){
     {nome:'Hóspedes',cor:'#7b3fb3',valores:dados.map(function(d){return d.hosp;}),fmt:function(x){return x;}}]);
   var acom=distintos('acomodacao','Sem acomodação',doAno);
   html+=graficoPizza('Reservas por acomodação — '+ano,acom,acom.map(function(a){return contar(doAno,'acomodacao','Sem acomodação',a);}));
+  document.getElementById('dashConteudo').innerHTML=html;
+}
+
+function renderDashboardBarras(){
+  var ano=Number(v('dashAno'));
+  var meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var doAno=reservas.filter(function(r){return r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano;});
+  var dados=meses.map(function(m,i){
+    var lista=doAno.filter(function(r){return r.status!=='Cancelada'&&Number(r.entradaISO.slice(5,7))===i+1;});
+    return {mes:m,fat:soma(lista,function(r){return num(r.valorTotal);}),rec:soma(lista,function(r){return num(r.valorPago);}),pen:soma(lista,saldoR),
+      ocup:soma(lista,diasR)/new Date(ano,i+1,0).getDate()*100,
+      hosp:soma(lista,function(r){return num(r.adultos)+num(r.criancas);})};
+  });
+  var max=Math.max.apply(null,dados.map(function(d){return d.fat;}).concat([1]));
+  var html='<div class="bloco">Faturamento por mês — '+ano+'</div>';
+  dados.forEach(function(d){html+=barra(d.mes,d.fat,max,'',moeda(d.fat));});
+  html+='<div class="bloco">Recebido × pendente por mês</div>';
+  dados.forEach(function(d){
+    html+=barra(d.mes+' recebido',d.rec,max,'verde',moeda(d.rec));
+    html+=barra(d.mes+' pendente',d.pen,max,'laranja',moeda(d.pen));
+  });
+  var status=distintos('status','Sem status',doAno);
+  var contS=status.map(function(s){return contar(doAno,'status','Sem status',s);});
+  html+='<div class="bloco">Reservas por status</div>';
+  status.forEach(function(s,i){html+=barra(s,contS[i],Math.max.apply(null,contS.concat([1])),'',contS[i]);});
+  var origens=distintos('origem','Sem origem',doAno);
+  var contO=origens.map(function(o){return contar(doAno,'origem','Sem origem',o);});
+  html+='<div class="bloco">Reservas por origem</div>';
+  origens.forEach(function(o,i){if(contO[i])html+=barra(o,contO[i],Math.max.apply(null,contO.concat([1])),'',contO[i]);});
+  html+='<div class="bloco">Ocupação por mês — '+ano+'</div>';
+  dados.forEach(function(d){html+=barra(d.mes,d.ocup,100,'',Math.round(d.ocup*10)/10+'%');});
+  var hosp=dados.map(function(d){return d.hosp;});
+  html+='<div class="bloco">Hóspedes por mês — '+ano+'</div>';
+  dados.forEach(function(d,i){html+=barra(d.mes,hosp[i],Math.max.apply(null,hosp.concat([1])),'',hosp[i]);});
+  var acom=distintos('acomodacao','Sem acomodação',doAno);
+  var contA=acom.map(function(a){return contar(doAno,'acomodacao','Sem acomodação',a);});
+  html+='<div class="bloco">Reservas por acomodação</div>';
+  acom.forEach(function(a,i){html+=barra(a,contA[i],Math.max.apply(null,contA.concat([1])),'',contA[i]);});
   document.getElementById('dashConteudo').innerHTML=html;
 }
 
