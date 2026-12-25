@@ -39,6 +39,11 @@ tr:nth-child(even) td{background:#f3eafd}
 .barra .trilho{background:#e5d9f5;border-radius:8px;height:22px;overflow:hidden}
 .barra .fill{background:#7b3fb3;height:100%;border-radius:8px;min-width:2px}
 .barra .fill.verde{background:#2e9e6b}.barra .fill.laranja{background:#e08a2e}
+.grafico{background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(91,42,134,.15)}
+.grafico h3{margin:0 0 10px;color:#5b2a86;font-size:16px;text-align:center}
+.legenda{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:13px;margin-top:8px}
+.legenda span{display:inline-flex;align-items:center;gap:5px}
+.legenda i{width:12px;height:12px;border-radius:3px;display:inline-block}
 </style>
 </head>
 <body>
@@ -264,48 +269,112 @@ function barra(rot,val,max,classe,fmt){
   var pct=max?Math.max(2,Math.round(val/max*100)):0;
   return '<div class="barra"><div class="rot"><span>'+rot+'</span><b>'+fmt+'</b></div><div class="trilho"><div class="fill '+(classe||'')+'" style="width:'+pct+'%"></div></div></div>';
 }
+function cores(i){return ['#7b3fb3','#2e9e6b','#e08a2e','#3b82c4','#c0392b','#8e6cc8','#16a3a3','#d4a017'][i%8];}
+function graficoColunas(titulo,rotulos,series){
+  var max=1;series.forEach(function(s){s.valores.forEach(function(x){if(x>max)max=x;});});
+  var W=520,H=240,base=205,topo=25,esq=10,larg=(W-20)/rotulos.length;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">';
+  svg+='<line x1="'+esq+'" y1="'+base+'" x2="'+(W-10)+'" y2="'+base+'" stroke="#b79ade"/>';
+  rotulos.forEach(function(r,i){
+    var bw=Math.min(26,larg/(series.length+0.6));
+    series.forEach(function(s,j){
+      var h=(base-topo)*s.valores[i]/max;
+      var x=esq+i*larg+(larg-bw*series.length)/2+j*bw;
+      svg+='<rect x="'+x+'" y="'+(base-h)+'" width="'+(bw-2)+'" height="'+h+'" rx="3" fill="'+s.cor+'"/>';
+      if(s.valores[i])svg+='<text x="'+(x+bw/2-1)+'" y="'+(base-h-4)+'" font-size="9" text-anchor="middle" fill="#3b2358">'+s.fmt(s.valores[i])+'</text>';
+    });
+    svg+='<text x="'+(esq+i*larg+larg/2)+'" y="'+(base+16)+'" font-size="11" text-anchor="middle" fill="#3b2358">'+r+'</text>';
+  });
+  svg+='</svg>';
+  var leg=series.length>1?'<div class="legenda">'+series.map(function(s){return '<span><i style="background:'+s.cor+'"></i>'+s.nome+'</span>';}).join('')+'</div>':'';
+  return '<div class="grafico"><h3>'+titulo+'</h3>'+svg+leg+'</div>';
+}
+function graficoLinha(titulo,rotulos,series){
+  var max=1;series.forEach(function(s){s.valores.forEach(function(x){if(x>max)max=x;});});
+  var W=520,H=240,base=205,topo=25,esq=24,dir=W-24;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">';
+  svg+='<line x1="10" y1="'+base+'" x2="'+(W-10)+'" y2="'+base+'" stroke="#b79ade"/>';
+  function px(i){return esq+(dir-esq)*(rotulos.length<2?0.5:i/(rotulos.length-1));}
+  function py(x){return base-(base-topo)*x/max;}
+  series.forEach(function(s){
+    var pts=s.valores.map(function(x,i){return px(i)+','+py(x);}).join(' ');
+    svg+='<polyline points="'+pts+'" fill="none" stroke="'+s.cor+'" stroke-width="3" stroke-linejoin="round"/>';
+    s.valores.forEach(function(x,i){
+      svg+='<circle cx="'+px(i)+'" cy="'+py(x)+'" r="4" fill="'+s.cor+'"/>';
+      if(x)svg+='<text x="'+px(i)+'" y="'+(py(x)-9)+'" font-size="9" text-anchor="middle" fill="#3b2358">'+s.fmt(x)+'</text>';
+    });
+  });
+  rotulos.forEach(function(r,i){svg+='<text x="'+px(i)+'" y="'+(base+16)+'" font-size="11" text-anchor="middle" fill="#3b2358">'+r+'</text>';});
+  svg+='</svg>';
+  var leg='<div class="legenda">'+series.map(function(s){return '<span><i style="background:'+s.cor+'"></i>'+s.nome+'</span>';}).join('')+'</div>';
+  return '<div class="grafico"><h3>'+titulo+'</h3>'+svg+leg+'</div>';
+}
+function graficoPizza(titulo,rotulos,valores){
+  var total=valores.reduce(function(a,b){return a+b;},0);
+  if(!total)return '<div class="grafico"><h3>'+titulo+'</h3><p style="text-align:center">Sem dados</p></div>';
+  var cx=130,cy=130,r=105,ang=-Math.PI/2,svg='<svg viewBox="0 0 260 260" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto">';
+  valores.forEach(function(x,i){
+    if(!x)return;
+    var fatia=x/total*Math.PI*2,fim=ang+fatia;
+    if(valores.filter(function(v){return v>0;}).length===1){
+      svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+cores(i)+'"/>';
+    }else{
+      var x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(fim),y2=cy+r*Math.sin(fim);
+      svg+='<path d="M'+cx+','+cy+' L'+x1+','+y1+' A'+r+','+r+' 0 '+(fatia>Math.PI?1:0)+' 1 '+x2+','+y2+' Z" fill="'+cores(i)+'"/>';
+    }
+    var meio=ang+fatia/2,tx=cx+(r*0.65)*Math.cos(meio),ty=cy+(r*0.65)*Math.sin(meio);
+    svg+='<text x="'+tx+'" y="'+ty+'" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">'+x+'</text>';
+    ang=fim;
+  });
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="48" fill="#fff"/></svg>';
+  var leg='<div class="legenda">'+rotulos.map(function(r,i){return valores[i]?'<span><i style="background:'+cores(i)+'"></i>'+r+' ('+valores[i]+')</span>':'';}).join('')+'</div>';
+  return '<div class="grafico"><h3>'+titulo+'</h3>'+svg+leg+'</div>';
+}
+function graficoBarras(titulo,rotulos,valores){
+  var max=Math.max.apply(null,valores.concat([1]));
+  var html='<div class="grafico"><h3>'+titulo+'</h3>';
+  rotulos.forEach(function(r,i){if(valores[i])html+=barra(r,valores[i],max,'',valores[i]);});
+  return html+'</div>';
+}
+function distintos(campo,padrao,lista){
+  var out=[];(lista||reservas).forEach(function(r){var x=((r[campo]||'')+'').trim()||padrao;if(out.indexOf(x)<0)out.push(x);});
+  return out.sort();
+}
+function contar(lista,campo,padrao,valor){
+  return lista.filter(function(r){return (((r[campo]||'')+'').trim()||padrao)===valor;}).length;
+}
 function renderDashboard(){
   preencherSeletores();
   var ano=Number(v('dashAno'));
   var meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var doAno=reservas.filter(function(r){return r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano;});
   var dados=meses.map(function(m,i){
-    var lista=reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano&&Number(r.entradaISO.slice(5,7))===i+1;});
-    return {mes:m,fat:soma(lista,function(r){return num(r.valorTotal);}),rec:soma(lista,function(r){return num(r.valorPago);}),pen:soma(lista,saldoR)};
+    var lista=doAno.filter(function(r){return r.status!=='Cancelada'&&Number(r.entradaISO.slice(5,7))===i+1;});
+    return {mes:m,fat:soma(lista,function(r){return num(r.valorTotal);}),rec:soma(lista,function(r){return num(r.valorPago);}),pen:soma(lista,saldoR),
+      ocup:soma(lista,diasR)/new Date(ano,i+1,0).getDate()*100,
+      hosp:soma(lista,function(r){return num(r.adultos)+num(r.criancas);})};
   });
-  var max=Math.max.apply(null,dados.map(function(d){return d.fat;}).concat([1]));
-  var html='<div class="bloco">Faturamento por mês — '+ano+'</div>';
-  dados.forEach(function(d){html+=barra(d.mes,d.fat,max,'',moeda(d.fat));});
-  html+='<div class="bloco">Recebido × pendente por mês</div>';
-  dados.forEach(function(d){
-    html+=barra(d.mes+' recebido',d.rec,max,'verde',moeda(d.rec));
-    html+=barra(d.mes+' pendente',d.pen,max,'laranja',moeda(d.pen));
-  });
-  var status=['Confirmada','Pré-reserva','Em andamento','Pendente de pagamento','Cancelada'];
-  reservas.forEach(function(r){if(r.status&&status.indexOf(r.status)<0)status.push(r.status);});
-  var contS=status.map(function(s){return reservas.filter(function(r){return r.status===s;}).length;});
-  html+='<div class="bloco">Reservas por status</div>';
-  status.forEach(function(s,i){html+=barra(s,contS[i],Math.max.apply(null,contS.concat([1])),'',contS[i]);});
-  var origens=[];
-  reservas.forEach(function(r){var o=(r.origem||'').trim()||'Sem origem';if(origens.indexOf(o)<0)origens.push(o);});
-  origens.sort();
-  var contO=origens.map(function(o){return reservas.filter(function(r){return ((r.origem||'').trim()||'Sem origem')===o;}).length;});
-  html+='<div class="bloco">Reservas por origem</div>';
-  origens.forEach(function(o,i){if(contO[i])html+=barra(o,contO[i],Math.max.apply(null,contO.concat([1])),'',contO[i]);});
-  html+='<div class="bloco">Ocupação por mês — '+ano+'</div>';
-  dados.forEach(function(d,i){
-    var lista=reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano&&Number(r.entradaISO.slice(5,7))===i+1;});
-    var ocup=soma(lista,diasR)/new Date(ano,i+1,0).getDate()*100;
-    html+=barra(d.mes,ocup,100,'',Math.round(ocup*10)/10+'%');
-  });
-  html+='<div class="bloco">Hóspedes por mês — '+ano+'</div>';
-  var hosp=dados.map(function(d,i){return soma(reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano&&Number(r.entradaISO.slice(5,7))===i+1;}),function(r){return num(r.adultos)+num(r.criancas);});});
-  dados.forEach(function(d,i){html+=barra(d.mes,hosp[i],Math.max.apply(null,hosp.concat([1])),'',hosp[i]);});
-  var acom=[];reservas.forEach(function(r){var a=(r.acomodacao||'').trim()||'Sem acomodação';if(acom.indexOf(a)<0)acom.push(a);});
-  var contA=acom.map(function(a){return reservas.filter(function(r){return ((r.acomodacao||'').trim()||'Sem acomodação')===a;}).length;});
-  html+='<div class="bloco">Reservas por acomodação</div>';
-  acom.sort().forEach(function(a){var i=acom.indexOf(a);html+=barra(a,contA[i],Math.max.apply(null,contA.concat([1])),'',contA[i]);});
+  function curto(x){return x>=1000?'R$'+(Math.round(x/100)/10).toString().replace('.',',')+'k':moeda(x);}
+  var html=graficoColunas('Faturamento, recebido e pendente por mês — '+ano,meses,[
+    {nome:'Faturamento',cor:'#7b3fb3',valores:dados.map(function(d){return d.fat;}),fmt:curto},
+    {nome:'Recebido',cor:'#2e9e6b',valores:dados.map(function(d){return d.rec;}),fmt:curto},
+    {nome:'Pendente',cor:'#e08a2e',valores:dados.map(function(d){return d.pen;}),fmt:curto}]);
+  html+=graficoLinha('Recebido × pendente por mês — '+ano,meses,[
+    {nome:'Recebido',cor:'#2e9e6b',valores:dados.map(function(d){return d.rec;}),fmt:curto},
+    {nome:'Pendente',cor:'#e08a2e',valores:dados.map(function(d){return d.pen;}),fmt:curto}]);
+  var status=distintos('status','Sem status',doAno);
+  html+=graficoPizza('Reservas por status — '+ano,status,status.map(function(s){return contar(doAno,'status','Sem status',s);}));
+  var origens=distintos('origem','Sem origem',doAno);
+  html+=graficoBarras('Reservas por origem — '+ano,origens,origens.map(function(o){return contar(doAno,'origem','Sem origem',o);}));
+  html+=graficoColunas('Ocupação por mês — '+ano,meses,[
+    {nome:'Ocupação',cor:'#3b82c4',valores:dados.map(function(d){return Math.round(d.ocup*10)/10;}),fmt:function(x){return x.toString().replace('.',',')+'%';}}]);
+  html+=graficoLinha('Hóspedes por mês — '+ano,meses,[
+    {nome:'Hóspedes',cor:'#7b3fb3',valores:dados.map(function(d){return d.hosp;}),fmt:function(x){return x;}}]);
+  var acom=distintos('acomodacao','Sem acomodação',doAno);
+  html+=graficoPizza('Reservas por acomodação — '+ano,acom,acom.map(function(a){return contar(doAno,'acomodacao','Sem acomodação',a);}));
   document.getElementById('dashConteudo').innerHTML=html;
 }
+
 carregar();
 </script>
 </body>
