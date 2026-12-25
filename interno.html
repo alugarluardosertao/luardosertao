@@ -253,9 +253,12 @@ function renderResumo(){
     linha('Confirmadas futuras',futuras.length)+linha('Saldo a receber das confirmadas futuras',moeda(soma(futuras,saldoR)))+
     linha('Valor potencial das pré-reservas',moeda(soma(pres,function(r){return num(r.valorTotal);}))) +
     linha('Próxima entrada',prox?prox.entradaISO.split('-').reverse().join('/')+' — '+prox.nome:'—')+
-    linha('Vindas da página do sítio',reservas.filter(function(r){return r.origem==='Página do sítio';}).length)+
-    linha('Vindas do Bruno do Sítio (Dalva)',reservas.filter(function(r){return r.origem==='Bruno do Sítio (Dalva)';}).length));
+    origensResumo());
   document.getElementById('resumoConteudo').innerHTML=html;
+}
+function origensResumo(){
+  var origens=[];reservas.forEach(function(r){var o=(r.origem||'').trim()||'Sem origem';if(origens.indexOf(o)<0)origens.push(o);});
+  return origens.sort().map(function(o){return linha('Vindas de: '+o,reservas.filter(function(r){return ((r.origem||'').trim()||'Sem origem')===o;}).length);}).join('');
 }
 function barra(rot,val,max,classe,fmt){
   var pct=max?Math.max(2,Math.round(val/max*100)):0;
@@ -278,13 +281,29 @@ function renderDashboard(){
     html+=barra(d.mes+' pendente',d.pen,max,'laranja',moeda(d.pen));
   });
   var status=['Confirmada','Pré-reserva','Em andamento','Pendente de pagamento','Cancelada'];
+  reservas.forEach(function(r){if(r.status&&status.indexOf(r.status)<0)status.push(r.status);});
   var contS=status.map(function(s){return reservas.filter(function(r){return r.status===s;}).length;});
   html+='<div class="bloco">Reservas por status</div>';
   status.forEach(function(s,i){html+=barra(s,contS[i],Math.max.apply(null,contS.concat([1])),'',contS[i]);});
-  var origens=['Página do sítio','Bruno do Sítio (Dalva)','Direto','WhatsApp','Instagram','Indicação','Outro'];
-  var contO=origens.map(function(o){return reservas.filter(function(r){return r.origem===o;}).length;});
+  var origens=[];
+  reservas.forEach(function(r){var o=(r.origem||'').trim()||'Sem origem';if(origens.indexOf(o)<0)origens.push(o);});
+  origens.sort();
+  var contO=origens.map(function(o){return reservas.filter(function(r){return ((r.origem||'').trim()||'Sem origem')===o;}).length;});
   html+='<div class="bloco">Reservas por origem</div>';
   origens.forEach(function(o,i){if(contO[i])html+=barra(o,contO[i],Math.max.apply(null,contO.concat([1])),'',contO[i]);});
+  html+='<div class="bloco">Ocupação por mês — '+ano+'</div>';
+  dados.forEach(function(d,i){
+    var lista=reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano&&Number(r.entradaISO.slice(5,7))===i+1;});
+    var ocup=soma(lista,diasR)/new Date(ano,i+1,0).getDate()*100;
+    html+=barra(d.mes,ocup,100,'',Math.round(ocup*10)/10+'%');
+  });
+  html+='<div class="bloco">Hóspedes por mês — '+ano+'</div>';
+  var hosp=dados.map(function(d,i){return soma(reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO&&Number(r.entradaISO.slice(0,4))===ano&&Number(r.entradaISO.slice(5,7))===i+1;}),function(r){return num(r.adultos)+num(r.criancas);});});
+  dados.forEach(function(d,i){html+=barra(d.mes,hosp[i],Math.max.apply(null,hosp.concat([1])),'',hosp[i]);});
+  var acom=[];reservas.forEach(function(r){var a=(r.acomodacao||'').trim()||'Sem acomodação';if(acom.indexOf(a)<0)acom.push(a);});
+  var contA=acom.map(function(a){return reservas.filter(function(r){return ((r.acomodacao||'').trim()||'Sem acomodação')===a;}).length;});
+  html+='<div class="bloco">Reservas por acomodação</div>';
+  acom.sort().forEach(function(a){var i=acom.indexOf(a);html+=barra(a,contA[i],Math.max.apply(null,contA.concat([1])),'',contA[i]);});
   document.getElementById('dashConteudo').innerHTML=html;
 }
 carregar();
