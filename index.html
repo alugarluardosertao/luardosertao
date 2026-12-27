@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -573,6 +574,15 @@ h1 {
 .galeria-grade{display:grid;grid-template-columns:1fr;gap:12px}
 .galeria-grade img{width:100%;border-radius:16px;display:block;cursor:pointer}
 @media(min-width:560px){.galeria-grade{grid-template-columns:1fr 1fr}}
+.acomodacoes{margin:26px 0 8px}
+.acomodacoes h2{text-align:center;margin:0 0 14px}
+.carrossel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrossel::-webkit-scrollbar{display:none}
+.carrossel img{width:100%;flex:0 0 100%;scroll-snap-align:center;display:block;border-radius:16px}
+.pontinhos{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.pontinhos .ponto{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s}
+.pontinhos .ponto.ativo{background:#f0c75e}
+
 .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center}
 .lightbox.aberto{display:flex}
 .lightbox img{max-width:96vw;max-height:92vh;border-radius:10px}
@@ -777,6 +787,20 @@ h1 {
       <span class="seta">›</span>
     </a>
 
+  </section>
+
+
+  <section class="acomodacoes">
+    <h2>🛏️ Acomodações</h2>
+    <div class="carrossel" id="carrosselAcomodacoes">
+      <img src="https://drive.google.com/thumbnail?id=1vV_b02c9ztSUFTHYHPwL8kSWO2iK9YaJ&sz=w1200" alt="Acomodações do Sítio Luar do Sertão" loading="lazy">
+      <img src="https://drive.google.com/thumbnail?id=1Z_oR9ENFGjR7LYvusYtU6nvYaWRuT_wq&sz=w1200" alt="Acomodações do Sítio Luar do Sertão" loading="lazy">
+      <img src="https://drive.google.com/thumbnail?id=1nXG39_i6teDmKKRis03QqZj6Tc47zp1x&sz=w1200" alt="Acomodações do Sítio Luar do Sertão" loading="lazy">
+      <img src="https://drive.google.com/thumbnail?id=1hY81PwDnFH4hjnw390XaLDDwQ87n5AD1&sz=w1200" alt="Acomodações do Sítio Luar do Sertão" loading="lazy">
+      <img src="https://drive.google.com/thumbnail?id=14Tb7lJ95I8fVB12WN0VVh63fPSWwCdjT&sz=w1200" alt="Acomodações do Sítio Luar do Sertão" loading="lazy">
+      <img src="https://drive.google.com/thumbnail?id=1JyM1WTxd-o8ESNVrJqrcjO-FM2tACyTZ&sz=w1200" alt="Acomodações do Sítio Luar do Sertão" loading="lazy">
+    </div>
+    <div class="pontinhos" id="pontinhosAcomodacoes"><span class="ponto ativo"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span><span class="ponto"></span></div>
   </section>
 
   <section class="galeria">
@@ -1241,6 +1265,10 @@ function abrirFoto(src){
   document.getElementById('lightboxImg').src=src.replace('sz=w1200','sz=w2000');
   document.getElementById('lightbox').classList.add('aberto');
 }
+</script>
+
+<script>
+(function(){var c=document.getElementById('carrosselAcomodacoes'),d=document.getElementById('pontinhosAcomodacoes');if(!c||!d)return;var pontos=d.children;c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/c.clientWidth);for(var n=0;n<pontos.length;n++)pontos[n].classList.toggle('ativo',n===i);},{passive:true});})();
 </script>
 </body>
 </html>
