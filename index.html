@@ -1268,7 +1268,7 @@ function abrirFoto(src){
 </script>
 
 <script>
-(function(){var c=document.getElementById('carrosselAcomodacoes'),d=document.getElementById('pontinhosAcomodacoes');if(!c||!d)return;var pontos=d.children;c.scrollLeft=0;c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/c.clientWidth);for(var n=0;n<pontos.length;n++)pontos[n].classList.toggle('ativo',n===i);},{passive:true});c.addEventListener('click',function(){var i=Math.round(c.scrollLeft/c.clientWidth);var prox=(i+1)%pontos.length;c.scrollTo({left:prox*c.clientWidth,behavior:'smooth'});});})();
+(function(){var c=document.getElementById('carrosselAcomodacoes'),d=document.getElementById('pontinhosAcomodacoes');if(!c||!d)return;var pontos=d.children;c.scrollLeft=0;window.addEventListener('load',function(){c.scrollLeft=0;});setTimeout(function(){c.scrollLeft=0;},300);c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/c.clientWidth);for(var n=0;n<pontos.length;n++)pontos[n].classList.toggle('ativo',n===i);},{passive:true});c.addEventListener('click',function(){var i=Math.round(c.scrollLeft/c.clientWidth);var prox=(i+1)%pontos.length;c.scrollTo({left:prox*c.clientWidth,behavior:'smooth'});});})();
 </script>
 </body>
 </html>
