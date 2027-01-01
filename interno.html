@@ -21,6 +21,7 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 .card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(91,42,134,.15);line-height:1.5}
 .card button{display:block;width:100%;padding:16px;margin:12px 0 0;border:0;border-radius:999px;background:#7b3fb3;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
 .card button.excluir{background:#c0392b}
+.card.confirmada{background:#fff3b0;border:2px solid #e6c200}
 .navcal{display:flex;align-items:center;justify-content:space-between}
 .navcal button{font-size:28px;background:none;border:0;color:#5b2a86;cursor:pointer;padding:6px 14px}
 .grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -28,6 +29,7 @@ input,select,textarea{width:100%;padding:13px;font-size:17px;border:1px solid #b
 .dia{background:#fff;border-radius:8px;min-height:64px;padding:4px;font-size:13px}
 .dia.outro{opacity:.35}
 .res{background:#d9c2f5;border-radius:5px;padding:2px 4px;margin-top:3px;font-size:11px;overflow:hidden}
+.res.confirmada{background:#ffe14d;border:1px solid #e6c200;font-weight:bold}
 #msg{font-weight:bold;text-align:center}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:12px 0}
 th{background:#5b2a86;color:#fff;padding:10px;text-align:left}
@@ -160,7 +162,7 @@ function carregar(){
 }
 function hojeIso(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function cardReserva(r){
-  var div=document.createElement('div');div.className='card';
+  var div=document.createElement('div');div.className='card'+(r.status==='Confirmada'?' confirmada':'');
   var saldo=(Number(r.valorTotal)||0)-(Number(r.valorPago)||0);
   div.textContent=r.nome+' — '+r.acomodacao+' — '+r.entrada+' a '+r.saida+' — '+r.hospedes+' hóspede(s) — Total '+moeda(r.valorTotal)+' — Pago '+moeda(r.valorPago)+' — Saldo '+moeda(saldo)+' — '+r.status+' — '+(r.origem||'')+' — '+(r.telefone||'');
   var b=document.createElement('button');b.textContent='Editar';b.onclick=function(){editar(r);};div.appendChild(b);
@@ -214,7 +216,7 @@ function renderCalendario(){
     var diaIso=iso(d);
     var cel=document.createElement('div');cel.className='dia'+(d.getMonth()!==mesCal?' outro':'');cel.textContent=d.getDate();
     reservas.filter(function(r){return r.status!=='Cancelada'&&r.entradaISO<=diaIso&&diaIso<=r.saidaISO;}).forEach(function(r){
-      var s=document.createElement('div');s.className='res';s.textContent=r.nome;cel.appendChild(s);
+      var s=document.createElement('div');s.className='res'+(r.status==='Confirmada'?' confirmada':'');s.textContent=r.nome;cel.appendChild(s);
     });
     grade.appendChild(cel);
   }
